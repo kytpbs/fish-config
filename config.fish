@@ -30,6 +30,11 @@ function n
     end
 end
 
+# make sudoedit use nvim
+if type -q nvim
+    set -gx SUDO_EDITOR nvim
+end
+
 function fuck
     # Lazy-load thefuck on first call
     functions -e fuck
