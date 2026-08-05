@@ -61,12 +61,16 @@ set --export BUN_INSTALL "$HOME/.bun"
 set --export PATH $BUN_INSTALL/bin $PATH
 
 # rust
-export PATH="$HOME/.cargo/bin:$PATH"
+if test -d "$HOME/.cargo/bin"
+    set -gx PATH "$HOME/.cargo/bin" $PATH
+end
 
 # Node and NPM
 nvm use 24
 
 # pixi
-set -gx PATH "$HOME/.pixi/bin" $PATH
-pixi completion --shell fish | source
+if test -x "$HOME/.pixi/bin/pixi"
+    set -gx PATH "$HOME/.pixi/bin" $PATH
+    pixi completion --shell fish | source
+end
 
