@@ -1,0 +1,5 @@
+# Editor/backup files
+*.bak
+
+# Local spesific file, auto-geneated and updated by fish
+fish_variables
