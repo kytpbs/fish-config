@@ -67,6 +67,6 @@ export PATH="$HOME/.cargo/bin:$PATH"
 nvm use 24
 
 # pixi
-set -gx PATH "/home/kaya/.pixi/bin" $PATH
+set -gx PATH "$HOME/.pixi/bin" $PATH
 pixi completion --shell fish | source
 
