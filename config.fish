@@ -21,25 +21,9 @@ zoxide init fish | source
 # Abbreviations (like aliases but expand when you hit space/enter — you see the real command)
 abbr -a gs git status
 
-# Functions
-function n
-    if test (count $argv) -gt 0
-        nvim $argv
-    else
-        nvim .
-    end
-end
-
 # make sudoedit use nvim
 if type -q nvim
     set -gx SUDO_EDITOR nvim
-end
-
-function fuck
-    # Lazy-load thefuck on first call
-    functions -e fuck
-    thefuck --alias fuck | source
-    fuck $argv
 end
 
 if test -d /opt/ros/humble
